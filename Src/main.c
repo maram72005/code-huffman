@@ -15,7 +15,7 @@
 uint32_t tabCaractere[256];
 struct noeud* arbrehuffman[256];
 uint32_t taille = 5;
-//struct noeud *racine;
+struct noeud* top;
 
 int main(void)
 {
@@ -23,15 +23,13 @@ int main(void)
 	GPIO_Init();
 	USART2_Init();
 	SYSTICK_Init();
+	//printf("char => %c, noeud = 0x%lu ,droite = 0x%lu,gauche = 0x%lu \r\n",top->c,top , top->droite, top->gauche);
 	occurence("aaaaabbbbcccdde", tabCaractere);
 	creerfeuille(arbrehuffman,tabCaractere);
+	racine(arbrehuffman,&taille,&top);
 	//affichertabarbrehuffman(arbrehuffman, taille);
-	triArbre(arbrehuffman, taille);
-	//affichertabarbrehuffman(arbrehuffman, taille);
-	noeud_arbre(arbrehuffman, &taille);
-	affichertabarbrehuffman(arbrehuffman, taille);
-	racine(arbrehuffman,&taille);
-	affichertabarbrehuffman(arbrehuffman, taille);
+	parcourirArbre(top);
+
 
 
 

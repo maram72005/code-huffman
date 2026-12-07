@@ -26,11 +26,10 @@ struct noeud {
 void occurence(uint8_t* chaine, uint32_t tab[256]);
 void creerfeuille(struct noeud * arbre [256], uint32_t tab[256]);
 void affichertabarbrehuffman(struct noeud * arbre [256], uint32_t taille);
-void triArbre(struct noeud* arbre[256], uint32_t taille);
+void triArbre(struct noeud* arbre[256], uint32_t *taille);
 void decal_noeud(struct noeud* arbre[256],uint32_t *taille);
 void noeud_arbre(struct noeud* arbre[256],uint32_t *taille);
-void racine(struct noeud* arbre[256],uint32_t *taille);
-
-
+void racine(struct noeud* arbre[256],uint32_t *taille, struct noeud ** top);
+void parcourirArbre(struct noeud* ptrNoeud);
 
 #endif /* HUFFMAN_FUNC_H_ */

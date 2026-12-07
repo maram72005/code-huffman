@@ -54,22 +54,23 @@ void creerfeuille(struct noeud * arbre [256], uint32_t tab[256]){
 }
 
 void affichertabarbrehuffman(struct noeud * arbre [256], uint32_t taille){
-	printf("affichertabarbrehuffman \r\n");
+	//printf("affiche arbre \r\n");
 	for (uint16_t i = 0; i < taille ; ++i) {
 		if ((arbre[i]->c) != 0) {
-			printf("char => %c occurence => %lu code => %lu  \r\n",arbre[i]->c,arbre[i]->occurence,arbre[i]->code);
+			printf("char => %c occurence => %lu code => %lu,  noeud =0x %lu  , droite =0x %lu, gauche =0x %lu\r\n"
+					,arbre[i]->c,arbre[i]->occurence,arbre[i]->code,arbre[i],arbre[i]->droite,arbre[i]->gauche);
 		}
 	}
 }
-void triArbre(struct noeud* arbre[256], uint32_t taille){
+void triArbre(struct noeud* arbre[256], uint32_t *taille){
 	uint16_t j = 0;
 	uint16_t ind_min = 0;
 	struct noeud * min = arbre[0];
 	struct noeud * temp ;
-	while(j < taille){
+	while(j < *taille){
 		ind_min = j;
 		min = arbre[j];
-		for (uint16_t i = j; i < taille; ++i) {
+		for (uint16_t i = j; i < *taille; ++i) {
 
 			if (min->occurence > arbre[i]->occurence) {
 				min = arbre[i];
@@ -82,7 +83,7 @@ void triArbre(struct noeud* arbre[256], uint32_t taille){
 		arbre[j] = temp;
 		j++;
 	}
-	printf("tri ok \r\n");
+	//printf("tri ok \r\n");
 
 }
 void decal_noeud(struct noeud* arbre[256],uint32_t *taille){
@@ -91,6 +92,7 @@ void decal_noeud(struct noeud* arbre[256],uint32_t *taille){
 	}
 }
 void noeud_arbre(struct noeud* arbre[256],uint32_t *taille){
+	triArbre(arbre,taille);
 	struct noeud * new = malloc(sizeof(struct noeud));
 	new->c = '!';
 	new->code = 0;
@@ -99,14 +101,44 @@ void noeud_arbre(struct noeud* arbre[256],uint32_t *taille){
 	new->occurence = arbre[0]->occurence + arbre[1]->occurence;
 	new->taillecode = 0;
 	arbre[1]=new;
-	//printf("new noeud ok  \r\n");
+	printf("new noeud   \r\n");
+
 	decal_noeud(arbre, taille);
+
 	*taille = *taille - 1;
+	triArbre(arbre,taille);
+	affichertabarbrehuffman(arbre,*taille);
+
+
 }
 
-void racine(struct noeud* arbre[256],uint32_t *taille){
+void racine(struct noeud* arbre[256],uint32_t *taille, struct noeud ** top){
 	while((*taille) != 1){
 		noeud_arbre(arbre,taille);
 	}
+	*top = arbre[0] ;
+	printf("racine\r\n");
+	//printf("char => %c, noeud = 0x%lu ,droite = 0x%lu,gauche = 0x%lu \r\n",top->c,top , top->droite, top->gauche);
 
+
+}
+
+void parcourirArbre(struct noeud* ptrNoeud){
+	if ((ptrNoeud->droite == NULL) && (ptrNoeud->gauche == NULL)) {
+		printf("je suis une feuille\r\n");
+	}
+	else {
+		printf("je suis un noeud \r\n");
+		printf("char => %c, noeud = 0x%lu ,droite = 0x%lu,gauche = 0x%lu \r\n",ptrNoeud->c,ptrNoeud ,ptrNoeud->droite,ptrNoeud->gauche);
+		parcourirArbre(ptrNoeud->droite);
+		parcourirArbre(ptrNoeud->gauche);
+
+
+
+		printf("droite \r\n");
+
+
+
+
+	}
 }
