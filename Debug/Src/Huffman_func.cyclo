@@ -7,3 +7,4 @@
 ../Src/Huffman_func.c:115:6:racine	2
 ../Src/Huffman_func.c:126:6:parcourirArbre	3
 ../Src/Huffman_func.c:137:6:free_esp	3
+../Src/Huffman_func.c:151:6:creerCode	3

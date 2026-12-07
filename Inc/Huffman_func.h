@@ -32,5 +32,6 @@ void noeud_arbre(struct noeud* arbre[256],uint32_t *taille);
 void racine(struct noeud* arbre[256],uint32_t *taille, struct noeud ** top);
 void parcourirArbre(struct noeud* ptrNoeud);
 void free_esp(struct noeud* ptrNoeud);
+void creerCode (struct noeud* ptrNoeud , uint32_t code , uint32_t taille);
 
 #endif /* HUFFMAN_FUNC_H_ */

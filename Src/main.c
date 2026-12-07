@@ -31,6 +31,7 @@ int main(void)
 	//affichertabarbrehuffman(arbrehuffman, taille);
 	parcourirArbre(top);
 	free_esp(top);
+	creerCode (top ,0,0);
 
 
 

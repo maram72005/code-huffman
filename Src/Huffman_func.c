@@ -57,8 +57,8 @@ void affichertabarbrehuffman(struct noeud * arbre [256], uint32_t taille){
 	//printf("affiche arbre \r\n");
 	for (uint16_t i = 0; i < taille ; ++i) {
 		if ((arbre[i]->c) != 0) {
-			printf("char => %c occurence => %lu code => %lu,  noeud =0x %lu  , droite =0x %lu, gauche =0x %lu\r\n"
-					,arbre[i]->c,arbre[i]->occurence,arbre[i]->code,arbre[i],arbre[i]->droite,arbre[i]->gauche);
+			printf("char => %c occurence => %lu code => %lu,  noeud =0x %lu  , droite =0x %lu, gauche =0x %lu ,code= %b,taille code= %lu\r\n"
+					,arbre[i]->c,arbre[i]->occurence,arbre[i]->code,arbre[i],arbre[i]->droite,arbre[i]->gauche,arbre[i]->code,arbre[i]->taillecode);
 		}
 	}
 }
@@ -144,5 +144,19 @@ void free_esp(struct noeud* ptrNoeud){
 		free_esp(ptrNoeud->droite);
 		free_esp(ptrNoeud->gauche);
 		printf("noeud free\r\n");
+	}
+}
+
+
+void creerCode (struct noeud* ptrNoeud , uint32_t code , uint32_t taille){
+	if(ptrNoeud->droite == NULL && ptrNoeud->gauche == NULL){
+		ptrNoeud->taillecode = taille;
+		ptrNoeud->code = code;
+		printf("%c \t code :%d \t taille :%d \r\n",ptrNoeud->c ,ptrNoeud->code ,ptrNoeud->taillecode );
+	}
+	else{
+		creerCode(ptrNoeud->droite, code<<1, taille+1);
+		creerCode(ptrNoeud->gauche, (code<<1)+1, taille+1);
+
 	}
 }
