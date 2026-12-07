@@ -23,6 +23,7 @@ int main(void)
 	GPIO_Init();
 	USART2_Init();
 	SYSTICK_Init();
+	printf("-------------------------------------------------------\r\n");
 	//printf("char => %c, noeud = 0x%lu ,droite = 0x%lu,gauche = 0x%lu \r\n",top->c,top , top->droite, top->gauche);
 	occurence("aaaaabbbbcccdde", tabCaractere);
 	creerfeuille(arbrehuffman,tabCaractere);

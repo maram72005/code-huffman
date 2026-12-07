@@ -17,11 +17,11 @@ void occurence(uint8_t* chaine, uint32_t tab[256]){
 		i++;
 	}
 
-	for (uint16_t i = 0; i < 256; ++i) {
+	/*for (uint16_t i = 0; i < 256; ++i) {
 		if (tab[i] != 0) {
 			printf("%c => %lu \r\n",i,tab[i]);
 		}
-	}
+	}*/
 
 }
 
@@ -43,12 +43,12 @@ void creerfeuille(struct noeud * arbre [256], uint32_t tab[256]){
 
 
 	}
-	printf("fonction creerfeuille \r\n");
+	/*printf("fonction creerfeuille \r\n");
 	for (uint16_t i = 0; i < 256; ++i) {
 			if ((arbre[i]->c) != 0) {
 				printf(" %c => %lu \r\n",(arbre[i]->c),(arbre[i]->occurence));
 			}
-		}
+		}*/
 
 
 }
@@ -128,7 +128,6 @@ void parcourirArbre(struct noeud* ptrNoeud){
 		printf("je suis une feuille\r\n");
 	}
 	else {
-		printf("je suis un noeud \r\n");
 		printf("char => %c, noeud = 0x%lu ,droite = 0x%lu,gauche = 0x%lu \r\n",ptrNoeud->c,ptrNoeud ,ptrNoeud->droite,ptrNoeud->gauche);
 		parcourirArbre(ptrNoeud->droite);
 		parcourirArbre(ptrNoeud->gauche);

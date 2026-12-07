@@ -1,5 +1,5 @@
-../Src/Huffman_func.c:13:6:occurence	4
-../Src/Huffman_func.c:29:6:creerfeuille	5
+../Src/Huffman_func.c:13:6:occurence	2
+../Src/Huffman_func.c:29:6:creerfeuille	3
 ../Src/Huffman_func.c:56:6:affichertabarbrehuffman	3
 ../Src/Huffman_func.c:65:6:triArbre	4
 ../Src/Huffman_func.c:89:6:decal_noeud	2
