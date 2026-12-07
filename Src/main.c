@@ -30,6 +30,7 @@ int main(void)
 	racine(arbrehuffman,&taille,&top);
 	//affichertabarbrehuffman(arbrehuffman, taille);
 	parcourirArbre(top);
+	free_esp(top);
 
 
 

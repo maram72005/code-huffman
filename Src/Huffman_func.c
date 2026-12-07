@@ -131,13 +131,18 @@ void parcourirArbre(struct noeud* ptrNoeud){
 		printf("char => %c, noeud = 0x%lu ,droite = 0x%lu,gauche = 0x%lu \r\n",ptrNoeud->c,ptrNoeud ,ptrNoeud->droite,ptrNoeud->gauche);
 		parcourirArbre(ptrNoeud->droite);
 		parcourirArbre(ptrNoeud->gauche);
+	}
+}
 
+void free_esp(struct noeud* ptrNoeud){
+	if ((ptrNoeud->droite == NULL) && (ptrNoeud->gauche == NULL)) {
+		free(ptrNoeud);
+		printf("feuille free\r\n");
 
-
-		printf("droite \r\n");
-
-
-
-
+	}
+	else {
+		free_esp(ptrNoeud->droite);
+		free_esp(ptrNoeud->gauche);
+		printf("noeud free\r\n");
 	}
 }

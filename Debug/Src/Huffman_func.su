@@ -6,3 +6,4 @@
 ../Src/Huffman_func.c:94:6:noeud_arbre	24	static
 ../Src/Huffman_func.c:115:6:racine	24	static
 ../Src/Huffman_func.c:126:6:parcourirArbre	24	static
+../Src/Huffman_func.c:137:6:free_esp	16	static
