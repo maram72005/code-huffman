@@ -14,7 +14,7 @@
 
 uint32_t tabCaractere[256];
 struct noeud* arbrehuffman[256];
-uint32_t taille = 15;
+uint32_t taille = 5;
 //struct noeud *racine;
 
 int main(void)

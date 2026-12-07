@@ -86,7 +86,7 @@ void triArbre(struct noeud* arbre[256], uint32_t taille){
 
 }
 void decal_noeud(struct noeud* arbre[256],uint32_t *taille){
-	for (uint16_t i = 0; i < *taille; ++i) {
+	for (uint16_t i = 1; i < *taille; ++i) {
 		arbre[i-1]=arbre[i];
 	}
 }
@@ -99,15 +99,14 @@ void noeud_arbre(struct noeud* arbre[256],uint32_t *taille){
 	new->occurence = arbre[0]->occurence + arbre[1]->occurence;
 	new->taillecode = 0;
 	arbre[1]=new;
-	printf("new noeud ok  \r\n");
+	//printf("new noeud ok  \r\n");
 	decal_noeud(arbre, taille);
-	*taille--;
+	*taille = *taille - 1;
 }
 
 void racine(struct noeud* arbre[256],uint32_t *taille){
-	uint16_t i = 0;
-	while(arbre[i]->c != 0){
+	while((*taille) != 1){
 		noeud_arbre(arbre,taille);
 	}
-	i++;
+
 }
